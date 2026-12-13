@@ -1,0 +1,784 @@
+{
+  "lampa": {
+    "captions": [
+      "Лампа",
+      "LAMPA",
+      "Лампа",
+      "LAMPA"
+    ],
+    "packages": [
+      "top.rootu.lampa"
+    ],
+    "files": []
+  },
+  "vokino": {
+    "captions": [
+      "ВоКино",
+      "VoKino",
+      "ВоКино",
+      "VoKino"
+    ],
+    "packages": [
+      "ru.vokino.web"
+    ],
+    "files": []
+  },
+  "num": {
+    "captions": [
+      "NUM"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "lazymedia_deluxe": {
+    "captions": [
+      "LazyMedia Deluxe"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "kinotrend": {
+    "captions": [
+      "KinoTrend"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "zona": {
+    "captions": [
+      "Zona"
+    ],
+    "packages": [
+      "mobi.zona"
+    ],
+    "files": []
+  },
+  "kinopub": {
+    "captions": [
+      "KinoPub",
+      "Кинопаб",
+      "KinoPub",
+      "Kino Pub"
+    ],
+    "packages": [],
+    "files": [
+      "kino_pub"
+    ]
+  },
+  "media_station_x": {
+    "captions": [
+      "Media Station X"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "stremio": {
+    "captions": [
+      "Stremio"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "torrserve": {
+    "captions": [
+      "TorrServe"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "smarttube": {
+    "captions": [
+      "SmartTube"
+    ],
+    "packages": [
+      "org.smarttube.stable"
+    ],
+    "files": []
+  },
+  "youtube": {
+    "captions": [
+      "YouTube"
+    ],
+    "packages": [
+      "com.google.android.youtube.tv",
+      "com.WhaleTV.whaleos.youtube.tv"
+    ],
+    "files": [
+      "yuotube"
+    ]
+  },
+  "youtube_kids": {
+    "captions": [
+      "YouTube Kids",
+      "YouTube Детям"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "vk_video": {
+    "captions": [
+      "ВК Видео",
+      "VK Видео"
+    ],
+    "packages": [
+      "com.vk.tv"
+    ],
+    "files": [
+      "vkvideo"
+    ]
+  },
+  "rutube": {
+    "captions": [
+      "RUTUBE"
+    ],
+    "packages": [
+      "ru.rutube.app"
+    ],
+    "files": []
+  },
+  "kinopoisk": {
+    "captions": [
+      "Кинопоиск"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "okko": {
+    "captions": [
+      "Okko"
+    ],
+    "packages": [
+      "ru.more.play"
+    ],
+    "files": [
+      "okko_more"
+    ]
+  },
+  "ivi": {
+    "captions": [
+      "Иви",
+      "ivi"
+    ],
+    "packages": [
+      "ru.ivi.client"
+    ],
+    "files": []
+  },
+  "wink": {
+    "captions": [
+      "Wink"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "kion": {
+    "captions": [
+      "KION"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "premier": {
+    "captions": [
+      "PREMIER"
+    ],
+    "packages": [
+      "gpm.tnt_premier"
+    ],
+    "files": []
+  },
+  "start": {
+    "captions": [
+      "START"
+    ],
+    "packages": [
+      "ru.start.androidmobile",
+      "ru.start.androidtv"
+    ],
+    "files": [
+      "start_mobile"
+    ]
+  },
+  "smotrim": {
+    "captions": [
+      "Смотрим"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "amediateka": {
+    "captions": [
+      "Амедиатека"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "megogo": {
+    "captions": [
+      "MEGOGO"
+    ],
+    "packages": [
+      "com.megogo.application"
+    ],
+    "files": [
+      "megogo_atv"
+    ]
+  },
+  "netflix": {
+    "captions": [
+      "Netflix"
+    ],
+    "packages": [
+      "com.netflix.ninja",
+      "com.netflix.mediaclient"
+    ],
+    "files": [
+      "netflixm"
+    ]
+  },
+  "prime_video": {
+    "captions": [
+      "Prime Video"
+    ],
+    "packages": [
+      "com.amazon.amazonvideo.livingroom"
+    ],
+    "files": [
+      "amazon"
+    ]
+  },
+  "apple_tv": {
+    "captions": [
+      "Apple TV"
+    ],
+    "packages": [
+      "com.apple.atve.androidtv.appletv"
+    ],
+    "files": [
+      "appletv"
+    ]
+  },
+  "disney_plus": {
+    "captions": [
+      "Disney+"
+    ],
+    "packages": [
+      "com.disney.disneyplus"
+    ],
+    "files": [
+      "disneyplus"
+    ]
+  },
+  "hbo_max": {
+    "captions": [
+      "HBO Max",
+      "Max",
+      "HBO Max",
+      "Max"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "twitch": {
+    "captions": [
+      "Twitch"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "soundtv": {
+    "captions": [
+      "S0undTV (клиент Twitch)",
+      "S0undTV"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "tivimate": {
+    "captions": [
+      "TiviMate"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "ott_navigator": {
+    "captions": [
+      "OTT Navigator"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "televizo": {
+    "captions": [
+      "Televizo"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "iptv_smarters": {
+    "captions": [
+      "IPTV Smarters Pro"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "perfect_player": {
+    "captions": [
+      "Perfect Player IPTV"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "ottplayer": {
+    "captions": [
+      "OTTPlayer"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "iptv_pro": {
+    "captions": [
+      "IPTV Pro"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "peers_tv": {
+    "captions": [
+      "Peers.TV"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "lime_hd_tv": {
+    "captions": [
+      "Лайм HD TV"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "smotreshka": {
+    "captions": [
+      "Смотрёшка"
+    ],
+    "packages": [
+      "tv.lfstrm.smotreshka_stb",
+      "tv.lfstrm.smotreshka_stb_stable"
+    ],
+    "files": []
+  },
+  "vintera_tv": {
+    "captions": [
+      "ViNTERA.TV"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "tv24": {
+    "captions": [
+      "24часаТВ",
+      "24часа ТВ",
+      "24часаТВ"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "tricolor": {
+    "captions": [
+      "Триколор Кино и ТВ"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "ntv_plus": {
+    "captions": [
+      "НТВ-ПЛЮС"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "match_tv": {
+    "captions": [
+      "Матч ТВ"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "yandex_music": {
+    "captions": [
+      "Яндекс Музыка",
+      "Яндекс Музыка",
+      "Yandex Music"
+    ],
+    "packages": [],
+    "files": [
+      "yandexmusic"
+    ]
+  },
+  "zvuk": {
+    "captions": [
+      "Звук",
+      "СберЗвук",
+      "Звук",
+      "Сбер Звук",
+      "СберЗвук"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "spotify": {
+    "captions": [
+      "Spotify"
+    ],
+    "packages": [
+      "com.spotify.tv.android"
+    ],
+    "files": []
+  },
+  "tunein": {
+    "captions": [
+      "TuneIn Radio",
+      "TuneIn",
+      "TuneIn Radio"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "pcradio": {
+    "captions": [
+      "PCRADIO"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "vlc": {
+    "captions": [
+      "VLC"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "mx_player": {
+    "captions": [
+      "MX Player"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "vimu": {
+    "captions": [
+      "Vimu Media Player"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "just_player": {
+    "captions": [
+      "Just (Video) Player",
+      "Just Player",
+      "Just (Video) Player"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "kodi": {
+    "captions": [
+      "Kodi"
+    ],
+    "packages": [
+      "org.xbmc.kodi"
+    ],
+    "files": []
+  },
+  "plex": {
+    "captions": [
+      "Plex"
+    ],
+    "packages": [
+      "com.plexapp.android"
+    ],
+    "files": []
+  },
+  "emby": {
+    "captions": [
+      "Emby"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "jellyfin": {
+    "captions": [
+      "Jellyfin"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "nova_video_player": {
+    "captions": [
+      "Nova Video Player"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "xplore": {
+    "captions": [
+      "X-plore File Manager",
+      "X-plore",
+      "X-plore File Manager"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "solid_explorer": {
+    "captions": [
+      "Solid Explorer"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "fx_file_explorer": {
+    "captions": [
+      "FX File Explorer"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "cx_file_explorer": {
+    "captions": [
+      "Cx File Explorer"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "send_files_to_tv": {
+    "captions": [
+      "Send Files to TV"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "localsend": {
+    "captions": [
+      "LocalSend"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "downloader": {
+    "captions": [
+      "Downloader by AFTVnews"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "rustore": {
+    "captions": [
+      "RuStore"
+    ],
+    "packages": [
+      "ru.vk.store.tv"
+    ],
+    "files": []
+  },
+  "aptoide_tv": {
+    "captions": [
+      "Aptoide TV",
+      "Aptoide TV",
+      "Aptoide"
+    ],
+    "packages": [
+      "cm.aptoidetv.pt"
+    ],
+    "files": [
+      "aptoide"
+    ]
+  },
+  "aurora_store": {
+    "captions": [
+      "Aurora Store"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "tv_bro": {
+    "captions": [
+      "TV Bro"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "yandex_browser_tv": {
+    "captions": [
+      "Яндекс Браузер для ТВ"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "projectivy_launcher": {
+    "captions": [
+      "Projectivy Launcher",
+      "Projectivy Launcher"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "flauncher": {
+    "captions": [
+      "FLauncher"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "atv_launcher": {
+    "captions": [
+      "ATV Launcher"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "tvquickactions": {
+    "captions": [
+      "tvQuickActions"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "button_mapper": {
+    "captions": [
+      "Button Mapper"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "aida64": {
+    "captions": [
+      "AIDA64"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "analiti": {
+    "captions": [
+      "analiti"
+    ],
+    "packages": [],
+    "files": []
+  },
+  "tizentube": {
+    "captions": [
+      "TizenTube"
+    ],
+    "packages": [
+      "io.gh.reisxd.tizentube.cobalt"
+    ],
+    "files": []
+  },
+  "ds_get": {
+    "captions": [
+      "DS get (Synology Download Station)",
+      "DS get",
+      "DS get",
+      "DS download"
+    ],
+    "packages": [
+      "com.synology.DSdownload"
+    ],
+    "files": []
+  },
+  "android_tv_home": {
+    "captions": [
+      "Android TV Home",
+      "Android TV Home"
+    ],
+    "packages": [
+      "com.google.android.tvlauncher"
+    ],
+    "files": []
+  },
+  "google_play_store": {
+    "captions": [
+      "Google Play",
+      "Play Маркет",
+      "Google Play",
+      "Play Маркет"
+    ],
+    "packages": [
+      "com.android.vending"
+    ],
+    "files": []
+  },
+  "miracast": {
+    "captions": [
+      "Miracast"
+    ],
+    "packages": [
+      "com.droidlogic.miracast"
+    ],
+    "files": []
+  },
+  "chromium_browser": {
+    "captions": [
+      "Browser (системный Chromium WebView Shell)",
+      "Browser"
+    ],
+    "packages": [
+      "org.chromium.webview_shell"
+    ],
+    "files": []
+  },
+  "google_play_games": {
+    "captions": [
+      "Google Play Игры"
+    ],
+    "packages": [
+      "com.google.android.play.games"
+    ],
+    "files": []
+  },
+  "youtube_music": {
+    "captions": [
+      "YouTube Music"
+    ],
+    "packages": [
+      "com.google.android.youtube.tvmusic"
+    ],
+    "files": []
+  },
+  "dune": {
+    "captions": [
+      "DUNE (Android TV)",
+      "DUNE"
+    ],
+    "packages": [
+      "com.dunehd.app"
+    ],
+    "files": []
+  },
+  "ziggo_go_tv": {
+    "captions": [
+      "Ziggo GO TV"
+    ],
+    "packages": [
+      "com.ziggo.tv"
+    ],
+    "files": []
+  },
+  "airpin": {
+    "captions": [
+      "AirPin PRO"
+    ],
+    "packages": [
+      "com.waxrain.airplaydmr2"
+    ],
+    "files": []
+  },
+  "hibymusic": {
+    "captions": [
+      "HiByMusic"
+    ],
+    "packages": [
+      "com.hiby.music.tv"
+    ],
+    "files": []
+  }
+}
