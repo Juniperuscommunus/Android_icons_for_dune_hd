@@ -40,5 +40,5 @@ putf($pf,$props);$e->sync();putf($native.'/apps_screen.php','<?php /* unknown ne
 ck($failed&&!is_dir($target)&&trim(file_get_contents($data.'/grid_mode.txt'))==='default','unrecognized firmware disables hook and falls back');
 putf($native.'/apps_screen.php',$screen);$e->sync('default','default','default');
 $legacy=json_decode(file_get_contents($data.'/state.json'),true);$legacy['schema']=2;unset($legacy['grid_mode']);putf($data.'/state.json',json_encode($legacy));
-ck($e->mode('grid')==='default','0.2.1 migration keeps grid off');$e->sync();$state=json_decode(file_get_contents($data.'/state.json'),true);ck($state['schema']===4,'new state stops older workers');
+ck($e->mode('grid')==='default','0.2.1 migration keeps grid off');$e->sync();$state=json_decode(file_get_contents($data.'/state.json'),true);ck($state['schema']===5,'new state stops older workers');
 echo 'PASS '.$n." grid checks\n";

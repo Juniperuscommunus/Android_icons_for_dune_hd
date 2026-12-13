@@ -31,7 +31,7 @@ ck($e->mode('android')==='default'&&!is_dir($target)&&file_get_contents($icon)==
 $e->sync('skin','skin');$legacy=json_decode(file_get_contents($data.'/state.json'),true);$legacy['schema']=1;unset($legacy['android_mode']);putf($data.'/state.json',json_encode($legacy));
 ck($e->mode()==='skin'&&$e->mode('android')==='skin','legacy combined preference migrates to both selectors');
 $e->sync();$m=json_decode(file_get_contents($data.'/state.json'),true);
-ck($m['schema']===4&&$m['mode']==='skin'&&$m['android_mode']==='skin','migration saves independent schema rejected by older workers');
+ck($m['schema']===5&&$m['mode']==='skin'&&$m['android_mode']==='skin','migration saves independent schema rejected by older workers');
 $e->sync('default','default');
 ck(file_get_contents($icon)==='NATIVE'&&!is_dir($target),'migrated backups restore originals');
 $failed=false;try{$e->sync(null,'invalid');}catch(Exception $x){$failed=$x->getMessage()==='MODE_INVALID';}ck($failed,'invalid Android mode rejected');
