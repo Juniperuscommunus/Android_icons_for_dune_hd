@@ -1,0 +1,123 @@
+﻿Иконки Android и ярлыков установщиков — версия 1.0.0
+Папка в пользовательской теме: plugins/icons/android_apps/icons
+Основное имя PNG подходит и приложению, и его штатному ярлыку установки.
+Android TV ниже означает ярлык запуска/переключения системы; Android TV Home — отдельное приложение.
+
+Важные дополнения:
+SmartTube (включая установщик) — smarttube.png
+Kodi (включая установщик) — kodi.png
+HiByMusic / HybiMusic (включая установщик) — hibymusic.png
+AirPin PRO / AirpinPRO (включая установщик) — airpin.png
+Android TV (ярлык запуска) — android_tv.png
+
+Полный список: 93 основных имён. Альтернативные имена тоже поддерживаются.
+
+001. Лампа — lampa.png
+002. ВоКино — vokino.png
+003. NUM — num.png
+004. LazyMedia Deluxe — lazymedia_deluxe.png
+005. KinoTrend — kinotrend.png
+006. Zona — zona.png
+007. Кинопаб — kinopub.png
+     Альтернативы: kino_pub.png
+008. Media Station X — media_station_x.png
+009. Stremio — stremio.png
+010. TorrServe — torrserve.png
+011. SmartTube — smarttube.png
+     Альтернативы: smarttubenext.png, smarttube_next.png, smarttube_beta.png, smarttube_stable.png
+012. YouTube — youtube.png
+     Альтернативы: yuotube.png
+013. YouTube Детям — youtube_kids.png
+014. ВК Видео — vk_video.png
+     Альтернативы: vkvideo.png
+015. RUTUBE — rutube.png
+016. Кинопоиск — kinopoisk.png
+017. Okko — okko.png
+     Альтернативы: okko_more.png
+018. Иви — ivi.png
+019. Wink — wink.png
+020. KION — kion.png
+021. PREMIER — premier.png
+022. START — start.png
+     Альтернативы: start_mobile.png
+023. Смотрим — smotrim.png
+024. Амедиатека — amediateka.png
+025. MEGOGO — megogo.png
+     Альтернативы: megogo_atv.png
+026. Netflix — netflix.png
+     Альтернативы: netflixm.png
+027. Prime Video — prime_video.png
+     Альтернативы: amazon.png
+028. Apple TV — apple_tv.png
+     Альтернативы: appletv.png
+029. Disney+ — disney_plus.png
+     Альтернативы: disneyplus.png
+030. HBO Max — hbo_max.png
+031. Twitch — twitch.png
+032. S0undTV (клиент Twitch) — soundtv.png
+033. TiviMate — tivimate.png
+034. OTT Navigator — ott_navigator.png
+035. Televizo — televizo.png
+036. IPTV Smarters Pro — iptv_smarters.png
+037. Perfect Player IPTV — perfect_player.png
+038. OTTPlayer — ottplayer.png
+039. IPTV Pro — iptv_pro.png
+040. Peers.TV — peers_tv.png
+041. Лайм HD TV — lime_hd_tv.png
+042. Смотрёшка — smotreshka.png
+043. ViNTERA.TV — vintera_tv.png
+044. 24часаТВ — tv24.png
+045. Триколор Кино и ТВ — tricolor.png
+046. НТВ-ПЛЮС — ntv_plus.png
+047. Матч ТВ — match_tv.png
+048. Яндекс Музыка — yandex_music.png
+     Альтернативы: yandexmusic.png
+049. Звук — zvuk.png
+050. Spotify — spotify.png
+051. TuneIn Radio — tunein.png
+052. PCRADIO — pcradio.png
+053. VLC — vlc.png
+054. MX Player — mx_player.png
+055. Vimu Media Player — vimu.png
+056. Just (Video) Player — just_player.png
+057. Kodi — kodi.png
+058. Plex — plex.png
+059. Emby — emby.png
+060. Jellyfin — jellyfin.png
+061. Nova Video Player — nova_video_player.png
+062. X-plore File Manager — xplore.png
+063. Solid Explorer — solid_explorer.png
+064. FX File Explorer — fx_file_explorer.png
+065. Cx File Explorer — cx_file_explorer.png
+066. Send Files to TV — send_files_to_tv.png
+067. LocalSend — localsend.png
+068. Downloader by AFTVnews — downloader.png
+069. RuStore — rustore.png
+070. Aptoide TV — aptoide_tv.png
+     Альтернативы: aptoide.png
+071. Aurora Store — aurora_store.png
+072. TV Bro — tv_bro.png
+073. Яндекс Браузер для ТВ — yandex_browser_tv.png
+074. Projectivy Launcher — projectivy_launcher.png
+075. FLauncher — flauncher.png
+076. ATV Launcher — atv_launcher.png
+077. tvQuickActions — tvquickactions.png
+078. Button Mapper — button_mapper.png
+079. AIDA64 — aida64.png
+080. analiti — analiti.png
+081. TizenTube — tizentube.png
+082. DS get (Synology Download Station) — ds_get.png
+083. Android TV Home — android_tv_home.png
+084. Play Маркет — google_play_store.png
+085. Miracast — miracast.png
+086. Browser (системный Chromium WebView Shell) — chromium_browser.png
+087. Google Play Игры — google_play_games.png
+088. YouTube Music — youtube_music.png
+089. DUNE (Android TV) — dune.png
+090. Ziggo GO TV — ziggo_go_tv.png
+091. AirPin PRO — airpin.png
+     Альтернативы: airpinpro.png, airpin_pro.png
+092. HiByMusic / HybiMusic — hibymusic.png
+     Альтернативы: hybimusic.png, hiby_music.png, hiby_music_tv.png
+093. Android TV (ярлык запуска) — android_tv.png
+     Альтернативы: androidtv.png, android_tv_launcher.png
