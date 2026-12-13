@@ -5,11 +5,23 @@ class ServiceTileSpacing {
     private $base;private $data;
     function __construct($base,$data){$this->base=rtrim($base,'/');$this->data=rtrim($data,'/');}
     public static function valid($n){return is_int($n)&&in_array($n,array(0,2,4,6,8,10),true);}
-    private function safe($p){
-        for($d=$p;strlen($d)>strlen($this->base);$d=dirname($d))if(is_link($d))throw new Exception('SPACING_UNSAFE_PATH');
+    private function safe($p,$root=null){
+        if($root===null)$root=$this->base;
+        if(strpos($p,"\0")!==false||preg_match('~(?:^|/)\.\.(?:/|$)~',$p)||strpos($p,$root.'/')!==0)throw new Exception('SPACING_UNSAFE_PATH');
+        for($d=$p;strlen($d)>strlen($root);$d=dirname($d))if(is_link($d))throw new Exception('SPACING_UNSAFE_PATH');
     }
-    private function write($p,$bytes){
-        $this->safe($p);if(is_file($p)&&file_get_contents($p)===$bytes)return;
+    /* Android Dune exposes FS_PREFIX/tmp as the stock absolute /tmp link.
+       Resolve only this known alias; arbitrary links remain forbidden. */
+    public static function runtimeRoot($base){
+        $tmp=rtrim($base,'/').'/tmp';
+        if(!is_link($tmp))return $tmp;
+        /* Dune PHP reports is_link('/tmp') for its virtual FS alias too.
+           The exact target and canonical path are the reliable checks. */
+        if(readlink($tmp)!=='/tmp'||realpath($tmp)!=='/tmp'||!is_dir('/tmp'))throw new Exception('SPACING_UNSAFE_PATH');
+        return '/tmp';
+    }
+    private function write($p,$bytes,$root=null){
+        $this->safe($p,$root);if(is_file($p)&&file_get_contents($p)===$bytes)return;
         if(!is_dir(dirname($p))&&!@mkdir(dirname($p),0770,true))throw new Exception('SPACING_WRITE_FAILED');
         $tmp=$p.'.tiles.'.getmypid();
         if(@file_put_contents($tmp,$bytes,LOCK_EX)!==strlen($bytes))throw new Exception('SPACING_WRITE_FAILED');
@@ -44,12 +56,13 @@ class ServiceTileSpacing {
         return array($config,$next,$changed);
     }
     private function signal(){
-        $flag=$this->base.'/tmp/plugins/shell_ext/update_epfs_if_needed_flag';
-        $this->safe($flag);
+        $runtime=self::runtimeRoot($this->base);
+        $flag=$runtime.'/plugins/shell_ext/update_epfs_if_needed_flag';
+        $this->safe($flag,$runtime);
         $old=trim((string)@file_get_contents($flag));
         /* Preserve native delayed refreshes requested by another operation. */
         if($old!==''&&preg_match('/^[0-9]+$/D',$old)&&(float)$old>=1)return;
-        $this->write($flag,'1');
+        $this->write($flag,'1',$runtime);
     }
     public function sync($n){
         if(!self::valid($n))throw new Exception('SPACING_INVALID');
