@@ -1,0 +1,57 @@
+<?php
+error_reporting(E_ALL|E_STRICT);
+set_error_handler(function($n,$s){if(error_reporting()&$n)throw new Exception($s);return false;});
+require dirname(__FILE__).'/../plugin/engine.php';
+$n=0;function ck($v,$s){global $n;if(!$v)throw new Exception('FAIL '.$s);$n++;}
+function putf($p,$s){if(!is_dir(dirname($p)))mkdir(dirname($p),0770,true);file_put_contents($p,$s);}
+$b=str_replace('\\','/',dirname(__FILE__)).'/work-'.getmypid();
+$skin=$b.'/flashdata/dune_skin';$src=$skin.'/plugins/icons/shell_ext/icons/small';
+$store=$b.'/flashdata/movie_services';$data=$b.'/flashdata/plugins_data/online_service_tiles';
+$png=base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=');
+putf($skin.'/dune_skin_config.xml','<config/>');putf($b.'/tmp/dune_skin_dir.txt',"skin_dir = /flashdata/dune_skin\n");
+putf($src.'/netflix.png',$png.'fallback');putf($src.'/NETFLIX2.PNG',$png);putf($src.'/Kinopoisk.png',$png);putf($src.'/AppleTV.jpg',$png);putf($src.'/cbilling.png',$png);
+$cfg=array('movie_services_config'=>array('services'=>array(array('id'=>'Netflix2'),array('id'=>'Kinopoisk'),array('id'=>'AppleTV'),array('id'=>'cbml_library'),array('id'=>'../bad'))));
+putf($store.'/config.json',json_encode($cfg));$registry=file_get_contents($store.'/config.json');
+putf($store.'/icons/small/Netflix2.jpg','original netflix');putf($store.'/icons/small/AppleTV.png','original apple');
+putf($b.'/config/services_effective_config.json','untouched service order');
+$cb=$b.'/flashdata/plugins/cbilling_media_library_test/icons/service-icon-108.png';putf($cb,'original cbilling');
+$menu=array('rows_menu_items'=>array(array('name'=>'cbilling_media_library_test','epf_id'=>'cbml_movies','small_icon_url'=>'plugin_file://%cbilling_media_library_test%/icons/service-icon-108.png')));
+putf($b.'/flashdata/plugins_epfs/rows_menu_config_movies.json',json_encode($menu));$rawmenu=json_encode($menu);
+$e=new ServiceTiles($b,$data);
+ck($e->mode()==='default','starts with default');
+$plan=$e->plan();ck(count($plan)===4,'all registered services with PNG including missing cached images');
+ck($plan[$store.'/icons/small/Netflix2.jpg']===$png,'exact Netflix2 wins over alias');
+ck(!isset($plan[$store.'/icons/small/AppleTV.png']),'JPG source ignored');
+ck(isset($plan[$cb]),'cbilling service asset mapped independently');
+ck($e->sync('skin')===4,'enable returns count');
+ck(file_get_contents($store.'/icons/small/Netflix2.jpg')===$png,'PNG bytes reach existing JPG cache path');
+$imageInfo=getimagesize($store.'/icons/small/Netflix2.jpg');ck($imageInfo[2]===IMAGETYPE_PNG,'image detected by content');
+ck(file_get_contents($cb)===$png,'cbilling tile only replaced');
+ck(file_get_contents($store.'/config.json')===$registry,'registry remains byte identical');
+ck(file_get_contents($b.'/flashdata/plugins_epfs/rows_menu_config_movies.json')===$rawmenu,'rows menu remains byte identical');
+ck(file_get_contents($b.'/config/services_effective_config.json')==='untouched service order','order untouched');
+$state=file_get_contents($data.'/state.json');$e->sync();ck(file_get_contents($data.'/state.json')===$state,'repeated sync idempotent');
+$e->sync('default');
+ck(file_get_contents($store.'/icons/small/Netflix2.jpg')==='original netflix','exact original restored');
+ck(!file_exists($store.'/icons/small/Kinopoisk.png'),'created image removed');
+ck(file_get_contents($cb)==='original cbilling','cbilling original restored');
+ck(file_get_contents($store.'/icons/small/AppleTV.png')==='original apple','missing PNG never affects native asset');
+$e->sync('skin');putf($store.'/icons/small/Netflix2.jpg','server updated image');$e->sync();$e->sync('default');
+ck(file_get_contents($store.'/icons/small/Netflix2.jpg')==='server updated image','latest provider image retained for rollback');
+$e->sync('skin');putf($store.'/icons/small/Netflix2.jpg','external edit at disable');$e->sync('default');
+ck(file_get_contents($store.'/icons/small/Netflix2.jpg')==='external edit at disable','disable does not overwrite external change');
+$e->sync('skin');putf($b.'/tmp/dune_skin_dir.txt',"skin_dir = /firmware/skin\n");$e->sync();
+ck(file_get_contents($store.'/icons/small/Netflix2.jpg')==='external edit at disable','no active user skin restores native image');
+ck($e->mode()==='skin','preference retained for next user theme');
+$failed=false;try{$e->sync('skin');}catch(Exception $x){$failed=$x->getMessage()==='NO_SKIN_PNG';}ck($failed,'explicit enable without PNG fails clearly');
+putf($b.'/tmp/dune_skin_dir.txt',"skin_dir = /flashdata/dune_skin\n");putf($src.'/NETFLIX2.PNG','not a PNG');
+$badPlan=$e->plan();ck(!isset($badPlan[$store.'/icons/small/Netflix2.jpg']),'invalid PNG skipped');
+$failed=false;try{$e->sync('unsafe');}catch(Exception $x){$failed=$x->getMessage()==='MODE_INVALID';}ck($failed,'reject invalid mode');
+ck(ServiceTiles::choose('Netflix2',array('netflix'=>'fallback'))==='fallback','Netflix alias fallback');
+ck(ServiceTiles::choose('Max',array('hbomax'=>'hbo'))==='hbo','HBO Max alias');
+$e->sync('default');
+$keep=$b.'/firmware/do-not-touch';putf($keep,'KEEP');
+$bad=array('schema'=>1,'mode'=>'default','records'=>array($keep=>array('original'=>base64_encode('BROKEN'),'applied'=>hash('sha256','KEEP'))));
+putf($data.'/state.json',json_encode($bad));$failed=false;try{$e->sync('default');}catch(Exception $x){$failed=$x->getMessage()==='UNSAFE_PATH';}
+ck($failed,'reject forged firmware target');ck(file_get_contents($keep)==='KEEP','protected firmware fixture untouched');
+echo 'PASS '.$n." checks\n";
