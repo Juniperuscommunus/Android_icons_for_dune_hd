@@ -1,0 +1,1 @@
+<?php require '/data/local/tmp/online_service_tiles_check/engine.php'; $e=new ServiceTiles('/data/data/com.dunehd.app','/data/local/tmp/online_service_tiles_check/plan-state'); $p=$e->plan(); echo 'READ_ONLY_PLAN '.count($p).' image targets'.PHP_EOL; foreach($p as $f=>$v)echo basename($f).' '.strlen($v).PHP_EOL;
