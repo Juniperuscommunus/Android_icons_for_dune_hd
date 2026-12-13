@@ -29,4 +29,25 @@ $r['rows_menu_items'][1]['left']=77;putf($file,json_encode($r));$e->sync(null,nu
 putf($flag,(string)(time()+100));$future=file_get_contents($flag);$e->sync(null,null,null,4);ck(file_get_contents($flag)===$future,'native delayed refresh is preserved');
 $pending=json_decode(file_get_contents($file.'.update'),true);$pending['new_native_property']='keep';putf($file.'.update',json_encode($pending));$e->sync(null,null,null,8);$u=json_decode(file_get_contents($file.'.update'),true);ck($u['new_native_property']==='keep','new pending native configuration is merged rather than lost');
 $old=json_encode(array('schema'=>4,'mode'=>'default','android_mode'=>'default','grid_mode'=>'default','records'=>array()));putf($data.'/state.json',$old);$e=new ServiceTiles($b,$data);ck($e->spacing()===0,'0.4.0 state migrates to default spacing');
+/* Probe the Android runtime alias without writing the real shell_ext flag. */
+ck(ServiceTileSpacing::runtimeRoot($b)===$b.'/tmp','ordinary fixture runtime remains isolated');
+$safe=new ReflectionMethod('ServiceTileSpacing','safe');$safe->setAccessible(true);
+foreach(array($b.'/../outside',$b.'-other/file') as $bad){
+    $rejected=false;try{$safe->invoke($s,$bad);}catch(Exception $ex){$rejected=$ex->getMessage()==='SPACING_UNSAFE_PATH';}
+    ck($rejected,'traversal and paths outside storage remain rejected');
+}
+if(DIRECTORY_SEPARATOR==='/'){
+    $alias=$b.'/android-runtime';mkdir($alias,0770,true);symlink('/tmp',$alias.'/tmp');
+    ck(ServiceTileSpacing::runtimeRoot($alias)==='/tmp','stock Android absolute tmp alias resolves');
+    $safe->invoke($s,'/tmp/plugins/shell_ext/update_epfs_if_needed_flag','/tmp');
+    ck(true,'resolved native notification path passes validation without writing it');
+    unlink($alias.'/tmp');symlink($b.'/tmp',$alias.'/tmp');
+    $rejected=false;try{ServiceTileSpacing::runtimeRoot($alias);}catch(Exception $ex){$rejected=$ex->getMessage()==='SPACING_UNSAFE_PATH';}
+    ck($rejected,'arbitrary runtime symlink stays forbidden');
+    unlink($alias.'/tmp');
+    $flagTarget=$b.'/untouched-flag';putf($flagTarget,'sentinel');unlink($flag);symlink($flagTarget,$flag);
+    $rejected=false;try{$s->sync(10);}catch(Exception $ex){$rejected=$ex->getMessage()==='SPACING_UNSAFE_PATH';}
+    ck($rejected&&file_get_contents($flagTarget)==='sentinel','notification-file symlink is rejected without modifying its target');
+    unlink($flag);
+}
 echo 'PASS '.$n." service spacing checks\n";
