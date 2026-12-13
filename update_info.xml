@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <dune_plugin_update_info><schema>2</schema><name>online_service_tiles</name>
 <next_check_update_timeout>21600</next_check_update_timeout>
-<plugin_version_descriptor><version_index>400</version_index><version>0.4.0</version>
+<plugin_version_descriptor><version_index>1000</version_index><version>1.0.0</version>
 <beta>no</beta><critical>no</critical>
-<url>https://raw.githubusercontent.com/Juniperuscommunus/Android_icons_for_dune_hd/main/packages/dune_plugin_online_service_tiles_0.4.0.tar.gz</url>
-<md5>81e9d1f6086d46f4f4bcef0b2957af0b</md5><size>148913</size>
-<caption>Иконки приложений 0.4.0</caption></plugin_version_descriptor></dune_plugin_update_info>
+<url>https://raw.githubusercontent.com/Juniperuscommunus/Android_icons_for_dune_hd/main/packages/dune_plugin_online_service_tiles_1.0.0.tar.gz</url>
+<md5>d829d9d560d158580f9c0abe1eba5023</md5><size>158589</size>
+<caption>Иконки приложений 1.0.0</caption></plugin_version_descriptor></dune_plugin_update_info>
