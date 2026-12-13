@@ -1,0 +1,61 @@
+<?php
+if(!defined('RESTART_ACTION_ID'))define('RESTART_ACTION_ID','fixture_native_restart');
+class DunePluginFw {public static $instance;}
+class DuneSystem {public static $properties;}
+$b=str_replace('\\','/',dirname(__FILE__)).'/ui-'.getmypid();
+DuneSystem::$properties=array('install_dir_path'=>$b.'/flashdata/plugins/online_service_tiles','data_dir_path'=>$b.'/flashdata/plugins_data/online_service_tiles');
+require dirname(__FILE__).'/../plugin/main.php';
+$n=0;function ck($v,$s){global $n;if(!$v)throw new Exception('FAIL '.$s);++$n;}
+function callp($op,$in){return json_decode(DunePluginFw::$instance->call_plugin(json_encode(array('op_id'=>'t','op_type_code'=>$op,'input_data'=>$in,'plugin_cookies'=>(object)array()))),true);}
+$r=callp('get_folder_view',array('media_url'=>'home'));
+ck(!$r['is_error'] && $r['has_data'] && $r['data_type']==='plugin_folder_view','valid default page');
+$d=$r['data']['data']['defs'][0];
+ck($d['kind']==='combobox' && $d['name']==='service_mode','native combobox');
+ck($d['specific_def']['initial_value']==='default','starts with default choice');
+ck($d['specific_def']['value_caption_pairs']===array('default'=>'По умолчанию','skin'=>'Из темы'),'short choices');
+ck($d['title']==='Онлайн-сервисы'&&strpos(json_encode($r),'PNG')===false,'short title and no PNG sentence');
+ck($d['specific_def']['apply_action']['plugin_name']==='online_service_tiles','callback belongs to new plugin');
+$androidDef=$r['data']['data']['defs'][1];
+ck($androidDef['name']==='android_mode'&&$androidDef['title']==='Иконки Android','second independent selector');
+ck($androidDef['specific_def']['apply_action']['params']['control_id']==='android_mode','Android callback isolated');
+ck($d['specific_def']['apply_action']['params']['control_id']==='service_mode','online callback isolated');
+$gridDef=$r['data']['data']['defs'][2];
+ck($gridDef['name']==='grid_mode'&&$gridDef['title']==='Сетка Android'&&$gridDef['specific_def']['initial_value']==='default','third selector starts with stock grid');
+ck($gridDef['specific_def']['apply_action']['params']['control_id']==='grid_mode','grid callback independent');
+$r=callp('handle_user_input',array('control_id'=>'service_mode','service_mode'=>'default'));
+ck(!$r['is_error'] && $r['data']['handler_string_id']==='show_dialog','default application returns GUI action');
+$r=callp('handle_user_input',array('control_id'=>'tile_mode','tile_mode'=>'invalid'));
+ck($r['is_error'] && isset($r['error_action']),'invalid selection rejected');
+$r=callp('handle_user_input',array('control_id'=>'tile_mode'));
+ck($r['is_error'],'missing selection rejected');
+$r=callp('handle_user_input',array('control_id'=>'uninstall'));
+ck(!$r['is_error'],'uninstall restores defaults without error');
+$r=callp('handle_user_input',array('control_id'=>'tile_mode','tile_mode'=>'default'));
+$dd=$r['data']['data'];
+ck($dd['defs'][1]['specific_def']['caption']==='Быстрый перезапуск','restart button offered after mode switch');
+$pa=$dd['defs'][1]['specific_def']['push_action'];
+ck($pa['handler_string_id']==='close_dialog_and_run' && $pa['data']['post_action']['params']['control_id']==='quick_restart','restart runs through explicit button callback');
+ck($dd['initial_sel_ndx']===2 && $dd['defs'][2]['specific_def']['caption']==='Позже','later selected by default');
+$r=callp('handle_user_input',array('control_id'=>'quick_restart'));
+ck(!$r['is_error'] && $r['data']['handler_string_id']===RESTART_ACTION_ID && $r['data']['data']['reboot']===false,'native quick restart action without full reboot');
+$r=callp('handle_user_input',array('control_id'=>'prepare'));
+ck(!$r['is_error']&&!$r['has_data'],'obsolete install callback does not launch or request restart');
+$r=callp('get_folder_view',array('media_url'=>'home'));
+ck(!$r['is_error']&&$r['data_type']==='plugin_folder_view'&&$r['data']['view_kind']==='view_controls','manual opening shows settings directly');
+$statePath=$b.'/flashdata/plugins_data/online_service_tiles/state.json';$savedState=file_get_contents($statePath);
+$activeState=json_encode(array('schema'=>3,'mode'=>'skin','android_mode'=>'default','grid_mode'=>'default','records'=>array()));file_put_contents($statePath,$activeState);
+$r=callp('handle_user_input',array('control_id'=>'prepare'));
+ck(!$r['is_error']&&!$r['has_data'],'update with saved theme preference does not open restart dialog');
+ck(file_get_contents($statePath)===$activeState,'install callback performs no applying or state mutation');file_put_contents($statePath,$savedState);
+$r=callp('get_folder_view',array('media_url'=>'home'));
+$buttons=array();foreach($r['data']['data']['defs'] as $def)if($def['kind']==='button')$buttons[$def['name']]=$def;
+ck(isset($buttons['restore_defaults']),'global restore button available');
+$custom=new AndroidCustomIcons(DuneSystem::$properties['data_dir_path']);
+$png=base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=');
+$image=$b.'/image.png';file_put_contents($image,$png);$custom->set('test.app','',$image);
+$r=callp('handle_user_input',array('control_id'=>'restore_defaults'));
+ck(!$r['is_error']&&$r['data']['handler_string_id']==='reset_controls'&&$r['data']['data']['post_action']['handler_string_id']==='show_dialog','global restore refreshes controls and offers explicit restart');
+ck($custom->find('test.app')===null,'global restore clears individual choices');
+$r=callp('get_folder_view',array('media_url'=>'home'));
+foreach(array_slice($r['data']['data']['defs'],0,3) as $def)ck($def['specific_def']['initial_value']==='default','global restore resets all independent preferences');
+echo 'PASS '.$n." UI checks\n";
