@@ -1,70 +1,17 @@
-# Проверка версии 1.0.0
+# Проверка версии 1.0.1
 
-Локальный PHP 5.3: 244 проверок пройдено. Все PHP-файлы и изменённый
-штатный apps_screen.php прошли проверку синтаксиса.
-Проверены независимые режимы, миграция состояния, сброс ручных иконок к текущей теме,
-раздельные Android/ATV, установщики и ярлыки без APK, автоматическое сопоставление имён PNG, отмена выбора, повреждённые изображения и кеш,
-штатный контракт ChooseFile и LoadAndScaleImage, владение копией и откат
-при несовместимом изменении прошивки. Межплиточный интервал проверен на 0/2/4/6/8/10, без накопления отступов, с сохранением новых сервисов, порядка и чужих изменений. Используется штатный .json.update и флаг shell_ext. Файлы firmware не записывались.
+Причина воспроизведена на установленной 1.0.0: SPACING_UNSAFE_PATH при обработке штатной ссылки FS_PREFIX/tmp → /tmp.
+На PHP Дуни is_link('/tmp') также возвращает true для виртуального пути; проверка исправлена через точную цель ссылки и канонический путь.
 
-Иконка logo.png скопирована побайтно. SHA256: 196a34845f5b66f816ef1d8364764294000facbf39eed52e976497a02622d3a5.
-Манифест: schema 2, версия 400, подтверждение обновления, без install/update-запуска,
-без бейджа; все указанные ресурсы присутствуют.
-Метаданные обновления: MD5 архива и размер распакованных файлов сверены.
-Адрес автообновления: Juniperuscommunus/Android_icons_for_dune_hd. Метаданные публикуются после проверки готовых пакетов.
+Пройдено 247 проверок на Windows PHP 5.3 и 251 на PHP Дуни в изолированной временной папке.
+Регрессионные проверки охватывают штатную Android-ссылку, путь уведомления shell_ext, сохранение запрета произвольных ссылок, защиту самого файла уведомления, все значения интервала, откат, перестановку сервисов и отсутствие накопления отступов.
 
-## Проверки на устройстве
+Дополнительно на реальном пути устройства выполнена проверка без записи: старая версия воспроизводит ошибку; новая принимает штатную ссылку и путь уведомления.
 
 ```
-ISOLATED DEVICE TESTS: /data/local/tmp/tiles100-validation-1797168777
-C:\workspace\tiles100_device_input\: 30 files pushed, 0 skipped. 0.5 MB/s (448943 bytes in 0.865s)
-
-
-Read-only stock library aliases prepared inside test directory: 125
-test_engine.php
-PASS 28 checks
-
-
-test_ui.php
-PASS 36 UI checks
-
-
-test_android.php
-PASS 26 Android checks
-
-
-test_modes.php
-PASS 12 independent mode checks
-
-
-test_grid.php
-PASS 50 grid checks
-
-
-test_custom_icons.php
-PASS 21 custom icon checks
-
-
-test_icon_menu_overlay.php
-PASS 14 native screen overlay checks
-
-
-test_shortcuts.php
-PASS 28 predefined shortcut checks
-
-
-test_spacing.php
-PASS 29 service spacing checks
-
-
-No syntax errors detected in /data/local/tmp/tiles100-validation-1797168777/plugin/android_overlay.php
-
-
-No syntax errors detected in /data/local/tmp/tiles100-validation-1797168777/tests/patched_apps_screen.fixture
-
-
-ALL DEVICE CHECKS PASSED (shell UID, temporary fixtures only)
+REPRODUCED: SPACING_UNSAFE_PATH
+FIXED: native runtime alias and notification path accepted (read-only probe)
 ```
 
-Экранный выбор файла и отображение иконки после быстрого перезапуска пользователем
-в этой сборке ещё не проверены. Установленный плагин и оболочка не перезапускались.
+Рабочие конфигурации, иконки и прошивка в ходе проверки не изменялись. Рабочий интерфейс и перезапуск не запускались.
+Иконка, точка входа, имена PNG и пользовательские настройки сохранены. Автозапуска установки и автоматической перезагрузки нет.
