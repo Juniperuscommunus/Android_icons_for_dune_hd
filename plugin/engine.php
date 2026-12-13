@@ -1,5 +1,6 @@
 <?php
 require_once dirname(__FILE__).'/android_overlay.php';
+require_once dirname(__FILE__).'/service_spacing.php';
 /* Service image rollback and independent preferences; Android uses its own overlay. */
 class ServiceTiles {
     const ID = 'online_service_tiles';
@@ -19,12 +20,14 @@ class ServiceTiles {
     }
     private function readState() {
         $f=$this->data.'/state.json';
-        if(!is_file($f))return array('schema'=>4,'mode'=>'default','android_mode'=>'default','grid_mode'=>'default','records'=>array());
+        if(!is_file($f))return array('schema'=>5,'mode'=>'default','android_mode'=>'default','grid_mode'=>'default','spacing'=>0,'records'=>array());
         $s=json_decode(file_get_contents($f),true);
-        if(!is_array($s)||!isset($s['schema'],$s['mode'],$s['records'])||!in_array($s['schema'],array(1,2,3,4),true)||!is_array($s['records']))throw new Exception('STATE_INVALID');
+        if(!is_array($s)||!isset($s['schema'],$s['mode'],$s['records'])||!in_array($s['schema'],array(1,2,3,4,5),true)||!is_array($s['records']))throw new Exception('STATE_INVALID');
         if($s['schema']===1)$s['android_mode']=$s['mode'];
         if($s['schema']<3){$s['grid_mode']='default';$s['schema']=3;}
-        $s['schema']=4;
+        if($s['schema']<5)$s['spacing']=0;
+        $s['schema']=5;
+        if(!isset($s['spacing'])||!ServiceTileSpacing::valid($s['spacing']))throw new Exception('STATE_INVALID');
         if(!isset($s['android_mode'],$s['grid_mode'])||!in_array($s['mode'],array('default','skin'),true)||!in_array($s['android_mode'],array('default','skin'),true)||!in_array($s['grid_mode'],array('default','skin'),true))throw new Exception('STATE_INVALID');
         return $s;
     }
@@ -44,7 +47,8 @@ class ServiceTiles {
         $this->atomic($this->data.'/state.json',$j,true);
     }
     public function mode($kind='services') {$s=$this->readState();return $kind==='grid'?$s['grid_mode']:($kind==='android'?$s['android_mode']:$s['mode']);}
-    public function active() {$s=$this->readState();return $s['mode']==='skin'||$s['android_mode']==='skin'||$s['grid_mode']==='skin';}
+    public function spacing(){$s=$this->readState();return $s['spacing'];}
+    public function active() {$s=$this->readState();return $s['mode']==='skin'||$s['android_mode']==='skin'||$s['grid_mode']==='skin'||$s['spacing']>0;}
     public function contextMenu($enabled) {
         $file=$this->data.'/context_menu.txt';$value=$enabled?'enabled':'disabled';
         if(trim((string)@file_get_contents($file))===$value)return false;
@@ -111,10 +115,11 @@ class ServiceTiles {
             $this->atomic($path,$b);
         }
     }
-    public function sync($mode=null,$androidMode=null,$gridMode=null) {
+    public function sync($mode=null,$androidMode=null,$gridMode=null,$spacing=null) {
         $lock=@fopen($this->data.'/sync.lock','c');if(!$lock||!flock($lock,LOCK_EX))throw new Exception('LOCK_FAILED');
         try {
             $this->state=$this->readState();
+            if($spacing!==null&&!ServiceTileSpacing::valid($spacing))throw new Exception('SPACING_INVALID');
             if($mode!==null && !in_array($mode,array('default','skin'),true))throw new Exception('MODE_INVALID');
             if($androidMode!==null && !in_array($androidMode,array('default','skin'),true))throw new Exception('MODE_INVALID');
             if($gridMode!==null && !in_array($gridMode,array('default','skin'),true))throw new Exception('MODE_INVALID');
@@ -130,7 +135,9 @@ class ServiceTiles {
             if($mode==='skin' && !$plan)throw new Exception('NO_SKIN_PNG');
             if($androidMode==='skin' && !$androidCount)throw new Exception('NO_ANDROID_ICONS');
             if($gridMode==='skin' && !$gridSettings)throw new Exception('NO_THEME_GRID');
-            $this->state['mode']=$next;$this->state['android_mode']=$nextAndroid;$this->state['grid_mode']=$nextGrid;$this->save();
+            $this->state['mode']=$next;$this->state['android_mode']=$nextAndroid;$this->state['grid_mode']=$nextGrid;
+            if($spacing!==null)$this->state['spacing']=$spacing;
+            $this->save();
             $android->sync($androidCount>0,$gridSettings!==null,$menu);
             foreach($this->state['records'] as $path=>$record)if(!isset($plan[$path])) {
                 $this->restore($path,$record);unset($this->state['records'][$path]);$this->save();
@@ -146,6 +153,7 @@ class ServiceTiles {
                 /* Persist rollback data before the first image mutation. */
                 $this->save();$this->atomic($path,$bytes);
             }
+            $gaps=new ServiceTileSpacing($this->base,$this->data);$gaps->sync($this->state['spacing']);
             $count=count($plan)+$androidCount;flock($lock,LOCK_UN);fclose($lock);return $count;
         }catch(Exception $e){flock($lock,LOCK_UN);fclose($lock);throw $e;}
     }

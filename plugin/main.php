@@ -22,6 +22,7 @@ class ServiceTilesFw extends DunePluginFw {
     private function view() {
         $defs=array();
         foreach(array('service_mode'=>'Онлайн-сервисы','android_mode'=>'Иконки Android','grid_mode'=>'Сетка Android') as $id=>$title)$defs[]=array('name'=>$id,'title'=>$title,'kind'=>'combobox','specific_def'=>array('initial_value'=>$this->engine->mode($id==='grid_mode'?'grid':($id==='android_mode'?'android':'services')),'value_caption_pairs'=>array('default'=>'По умолчанию','skin'=>'Из темы'),'width'=>500,'apply_action'=>tiles_input($id),'confirm_action'=>null),'params'=>null);
+        $defs[]=array('name'=>'service_spacing','title'=>'Межплиточный интервал','kind'=>'combobox','specific_def'=>array('initial_value'=>(string)$this->engine->spacing(),'value_caption_pairs'=>array('0'=>'По умолчанию','2'=>'2','4'=>'4','6'=>'6','8'=>'8','10'=>'10'),'width'=>500,'apply_action'=>tiles_input('service_spacing'),'confirm_action'=>null),'params'=>null);
         $defs[]=array('name'=>'','title'=>null,'kind'=>'label','specific_def'=>array('caption'=>'После смены — быстрый перезапуск.'),'params'=>null);
         $defs[]=array('name'=>'restore_defaults','title'=>null,'kind'=>'button','specific_def'=>array('caption'=>'Восстановить по умолчанию','width'=>650,'push_action'=>tiles_input('restore_defaults')),'params'=>null);
         return array('view_kind'=>'view_controls','data'=>array('defs'=>$defs,'initial_sel_ndx'=>0,'actions'=>null,'timer'=>null,'params'=>null),'multiple_views_supported'=>false,'archive'=>null,'folder_type'=>null);
@@ -40,7 +41,7 @@ class ServiceTilesFw extends DunePluginFw {
         try {
             $this->init();$op=tiles_get($ctx,'op_type_code');$in=tiles_get($ctx,'input_data',array());$v=null;$type=null;
             if($op==='get_folder_view'||$op==='get_next_folder_view'){
-                if(is_file($this->base.'/firmware_ext/plugins/android_apps/apps_screen.php')&&$this->engine->contextMenu(true))$this->engine->sync();
+                if(is_file($this->base.'/firmware_ext/plugins/android_apps/apps_screen.php')){$this->engine->contextMenu(true);$this->engine->sync();}
                 $this->startWorker();$v=$this->view();$type='plugin_folder_view';
             }
             elseif($op==='handle_user_input') {
@@ -50,16 +51,21 @@ class ServiceTilesFw extends DunePluginFw {
                     if($id==='grid_mode')$n=$this->engine->sync(null,null,$mode);elseif($id==='android_mode')$n=$this->engine->sync(null,$mode);elseif($id==='service_mode')$n=$this->engine->sync($mode,null);else $n=$this->engine->sync($mode,$mode);
                     $this->startWorker();
                     $v=$this->message($mode==='skin'?'Иконки применены. Нужен перезапуск.':'Стандартные иконки восстановлены.',true);
+                }elseif($id==='service_spacing'){
+                    $value=tiles_get($in,'service_spacing');
+                    if(!is_string($value)||!in_array($value,array('0','2','4','6','8','10'),true))throw new Exception('SPACING_INVALID');
+                    $this->engine->sync(null,null,null,(int)$value);$this->startWorker();
+                    $v=$this->message('Межплиточный интервал сохранён.',true);
                 }elseif($id==='restore_defaults'){
                     $custom=new AndroidCustomIcons($this->data);$custom->resetAll();
-                    $this->engine->sync('default','default','default');
+                    $this->engine->sync('default','default','default',0);
                     $page=$this->view();
-                    $v=tiles_action('reset_controls',array('defs'=>$page['data']['defs'],'initial_sel_ndx'=>4,'post_action'=>$this->message('Штатные иконки и сетка восстановлены.',true)));
+                    $v=tiles_action('reset_controls',array('defs'=>$page['data']['defs'],'initial_sel_ndx'=>5,'post_action'=>$this->message('Штатные иконки и сетка восстановлены.',true)));
                 }elseif($id==='quick_restart'){
                     if(!defined('RESTART_ACTION_ID'))throw new Exception('RESTART_UNAVAILABLE');
                     $this->engine->sync();
                     $v=tiles_action(constant('RESTART_ACTION_ID'),array('reboot'=>false));
-                }elseif($id==='uninstall'){$this->engine->contextMenu(false);$custom=new AndroidCustomIcons($this->data);$custom->resetAll();$this->engine->sync('default','default','default');}
+                }elseif($id==='uninstall'){$this->engine->contextMenu(false);$custom=new AndroidCustomIcons($this->data);$custom->resetAll();$this->engine->sync('default','default','default',0);}
                 elseif($id==='boot'){
                     if(is_file($this->base.'/firmware_ext/plugins/android_apps/apps_screen.php'))$this->engine->contextMenu(true);
                     $this->engine->sync();$this->startWorker();

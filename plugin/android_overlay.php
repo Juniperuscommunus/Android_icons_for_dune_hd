@@ -49,7 +49,7 @@ class AndroidTilesOverlay {
         $hook="            /* online_service_tiles: image only, after native icon priority. */\n".
             "            if (is_file(".$file.")) {\n".
             "                require_once ".$file.";\n".
-            "                \$tiles_icon = AndroidTileIcons::find(\$a->package_name, \$app->caption, ".var_export($this->base,true).", ".var_export($this->data,true).", ".var_export($this->root.'/android_apps.json',true).", isset(\$app->src)?\$app->src:'');\n".
+            "                \$tiles_icon = AndroidTileIcons::find(isset(\$app->package_name)?\$app->package_name:\$a->package_name, \$app->caption, ".var_export($this->base,true).", ".var_export($this->data,true).", ".var_export($this->root.'/android_apps.json',true).", isset(\$app->src)?\$app->src:'');\n".
             "                if (\$tiles_icon !== null) \$app->icon_url = \$tiles_icon;\n".
             "            }\n\n";
         return str_replace($anchor,$hook.$anchor,$src);
@@ -101,13 +101,24 @@ PHP;
         $route=strtr($route,array('%FILE%'=>var_export($this->root.'/android_icon_menu.php',true),'%BASE%'=>var_export($this->base,true),'%DATA%'=>var_export($this->data,true)));
         $items=<<<'PHP'
 
-            if ($app && isset($app->package_name) && HD::get($app,'installed') && !isset($app->plugin_name)) {
-                $params = array('tiles_package'=>$app->package_name,'tiles_src'=>HD::get($app,'src',''));
+            if (($iapp || ($app && $this->model->get_app_by_url_object($surl))) && is_file(%ICONS%)) {
+                require_once %ICONS%;
+                $params = AndroidTileIcons::target($app,$iapp,$sel_media_url);
+                if ($params) {
                 $popup_items[] = ActionFactory::get_menu_item('Изменить иконку…',$this->custom_action('tiles_choose_icon',$params));
                 $popup_items[] = ActionFactory::get_menu_item('Сбросить иконку',$this->custom_action('tiles_reset_icon',$params));
                 $popup_items[] = ActionFactory::get_menu_separator();
+                }
             }
 PHP;
+        $items=str_replace('%ICONS%',var_export($this->root.'/android_icons.php',true),$items);
+        foreach(array('app'=>'            $caption = $this->model->app_get_caption($app);','intent'=>'            $caption = $this->model->app_get_caption(null, $iapp);') as $kind=>$captionAnchor) {
+            if(substr_count($src,$captionAnchor)!==1)throw new Exception('ANDROID_FW_UNSUPPORTED');
+            $file=var_export($this->root.'/android_icons.php',true);
+            $object=$kind==='app'?'$app, null, $id':'null, $iapp, "intent:$iapp->id"';
+            $render="\n            if (is_file(".$file.")) {\n                require_once ".$file.";\n                AndroidTileIcons::applyShortcutIcon(\$vip, ".$object.", \$caption, ".var_export($this->base,true).", ".var_export($this->data,true).", ".var_export($this->root.'/android_apps.json',true).");\n            }\n";
+            $src=str_replace($captionAnchor,$captionAnchor.$render,$src);
+        }
         /* Dispatch our callbacks before the native diagnostic dump of user_input:
            file-chooser URLs can contain private network folder information. */
         return str_replace($list,$list.$items,str_replace($entry,$entry."\n".$route,$src));

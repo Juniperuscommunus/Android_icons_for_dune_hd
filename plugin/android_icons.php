@@ -2,6 +2,22 @@
 require_once dirname(__FILE__).'/android_custom_icons.php';
 /* Standalone image lookup used by the local android_apps overlay. PHP 5.3. */
 class AndroidTileIcons {
+    public static function target($app,$iapp,$id) {
+        $object=$app?$app:$iapp;if(!$object)return null;
+        $src=isset($object->src)?(string)$object->src:'';
+        foreach(array('package_name','package') as $field)if(isset($object->$field)&&preg_match('/^[A-Za-z0-9_.-]+$/D',(string)$object->$field))return array('tiles_package'=>(string)$object->$field,'tiles_src'=>$src);
+        if(!is_string($id)||$id==='')return null;
+        return array('tiles_package'=>'shortcut.'.hash('sha256',$id),'tiles_src'=>$src);
+    }
+    public static function applyShortcutIcon(&$vip,$app,$iapp,$id,$caption,$base,$data,$mapPath) {
+        /* Installed APKs already pass through the model hook. */
+        if($app&&!empty($app->installed)&&isset($app->package_name)&&!isset($app->plugin_name))return;
+        $target=self::target($app,$iapp,$id);if(!$target)return;
+        $object=$app?$app:$iapp;
+        if(isset($object->caption))$caption=$object->caption;
+        $url=self::find($target['tiles_package'],$caption,$base,$data,$mapPath,$target['tiles_src']);
+        if($url!==null)$vip['icon_path']=$url;
+    }
     public static function normal($s) {
         $s=strtr((string)$s,array('А'=>'а','Б'=>'б','В'=>'в','Г'=>'г','Д'=>'д','Е'=>'е','Ё'=>'ё','Ж'=>'ж','З'=>'з','И'=>'и','Й'=>'й','К'=>'к','Л'=>'л','М'=>'м','Н'=>'н','О'=>'о','П'=>'п','Р'=>'р','С'=>'с','Т'=>'т','У'=>'у','Ф'=>'ф','Х'=>'х','Ц'=>'ц','Ч'=>'ч','Ш'=>'ш','Щ'=>'щ','Ъ'=>'ъ','Ы'=>'ы','Ь'=>'ь','Э'=>'э','Ю'=>'ю','Я'=>'я'));
         $s=strtr($s,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz');
@@ -51,7 +67,10 @@ class AndroidTileIcons {
         if($mapPath===null)$mapPath=dirname(__FILE__).'/android_apps.json';
         $map=json_decode((string)@file_get_contents($mapPath),true);if(!is_array($map))return null;
         $pngs=self::pngs($skin.'/plugins/icons/android_apps/icons');
-        foreach(self::names($package,$caption,$map) as $name)if(isset($pngs[$name])) {
+        $names=self::names($package,$caption,$map);
+        $normalCaption=self::normal(preg_replace('/\s*\(ATV\)\s*$/i','',(string)$caption));
+        if($normalCaption!=='')foreach($pngs as $name=>$file)if(self::normal($name)===$normalCaption)$names[]=$name;
+        foreach(array_unique($names) as $name)if(isset($pngs[$name])) {
             $bytes=@file_get_contents($pngs[$name]);if($bytes===false)return null;
             $hash=hash('sha256',$bytes);$dir=$data.'/android_icons';$target=$dir.'/'.$hash.'.png';
             if(is_link($dir)||is_link($target))return null;

@@ -88,12 +88,21 @@
   },
   "smarttube": {
     "captions": [
-      "SmartTube"
+      "SmartTube",
+      "SmartTube Next",
+      "SmartTubeNext",
+      "SmartTube Beta",
+      "SmartTube Stable"
     ],
     "packages": [
       "org.smarttube.stable"
     ],
-    "files": []
+    "files": [
+      "smarttubenext",
+      "smarttube_next",
+      "smarttube_beta",
+      "smarttube_stable"
+    ]
   },
   "youtube": {
     "captions": [
@@ -483,7 +492,8 @@
   },
   "kodi": {
     "captions": [
-      "Kodi"
+      "Kodi",
+      "Установить Kodi"
     ],
     "packages": [
       "org.xbmc.kodi"
@@ -765,20 +775,45 @@
   },
   "airpin": {
     "captions": [
-      "AirPin PRO"
+      "AirPin PRO",
+      "AirpinPRO",
+      "AirPin(PRO)",
+      "AirPin Pro"
     ],
     "packages": [
       "com.waxrain.airplaydmr2"
     ],
-    "files": []
+    "files": [
+      "airpinpro",
+      "airpin_pro"
+    ]
   },
   "hibymusic": {
     "captions": [
-      "HiByMusic"
+      "HiByMusic",
+      "HiBy Music",
+      "HiByMusic TV",
+      "HybiMusic"
     ],
     "packages": [
       "com.hiby.music.tv"
     ],
-    "files": []
+    "files": [
+      "hybimusic",
+      "hiby_music",
+      "hiby_music_tv"
+    ]
+  },
+  "android_tv": {
+    "captions": [
+      "Android TV",
+      "AndroidTV",
+      "Андроид ТВ"
+    ],
+    "packages": [],
+    "files": [
+      "androidtv",
+      "android_tv_launcher"
+    ]
   }
 }
