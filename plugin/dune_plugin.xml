@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <dune_plugin>
 <type>php</type><name>online_service_tiles</name><caption>Иконки приложений</caption>
-<version>1.0.1</version><version_index>1001</version_index><release_date>2026.12.13</release_date>
+<version>1.0.2</version><version_index>1002</version_index><release_date>2026.12.13</release_date>
 <icon_url>plugin_file://icons/logo.png</icon_url><debug>false</debug>
 <check_update><schema>2</schema>
 <url>https://raw.githubusercontent.com/Juniperuscommunus/Android_icons_for_dune_hd/main/update_info.xml</url>

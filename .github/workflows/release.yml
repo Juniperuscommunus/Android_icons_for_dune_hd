@@ -1,0 +1,24 @@
+name: Publish release
+on:
+  push:
+    branches: [main]
+    paths: ['plugin/dune_plugin.xml', 'scripts/**', '.github/workflows/release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: android-icons-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build packages
+        run: python3 scripts/build_release.py
+      - name: Verify and publish packages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/publish_release.py

@@ -21,11 +21,22 @@ class ServiceTilesFw extends DunePluginFw {
     }
     private function view() {
         $defs=array();
+        $defs[]=array('name'=>'about','title'=>null,'kind'=>'button','specific_def'=>array('caption'=>'Информация о плагине','width'=>650,'push_action'=>tiles_input('about')),'params'=>null);
+        $defs[]=array('kind'=>'vgap','specific_def'=>array('vgap'=>16));
         foreach(array('service_mode'=>'Онлайн-сервисы','android_mode'=>'Иконки Android','grid_mode'=>'Сетка Android') as $id=>$title)$defs[]=array('name'=>$id,'title'=>$title,'kind'=>'combobox','specific_def'=>array('initial_value'=>$this->engine->mode($id==='grid_mode'?'grid':($id==='android_mode'?'android':'services')),'value_caption_pairs'=>array('default'=>'По умолчанию','skin'=>'Из темы'),'width'=>500,'apply_action'=>tiles_input($id),'confirm_action'=>null),'params'=>null);
         $defs[]=array('name'=>'service_spacing','title'=>'Межплиточный интервал','kind'=>'combobox','specific_def'=>array('initial_value'=>(string)$this->engine->spacing(),'value_caption_pairs'=>array('0'=>'По умолчанию','2'=>'2','4'=>'4','6'=>'6','8'=>'8','10'=>'10'),'width'=>500,'apply_action'=>tiles_input('service_spacing'),'confirm_action'=>null),'params'=>null);
         $defs[]=array('name'=>'','title'=>null,'kind'=>'label','specific_def'=>array('caption'=>'После смены — быстрый перезапуск.'),'params'=>null);
         $defs[]=array('name'=>'restore_defaults','title'=>null,'kind'=>'button','specific_def'=>array('caption'=>'Восстановить по умолчанию','width'=>650,'push_action'=>tiles_input('restore_defaults')),'params'=>null);
         return array('view_kind'=>'view_controls','data'=>array('defs'=>$defs,'initial_sel_ndx'=>0,'actions'=>null,'timer'=>null,'params'=>null),'multiple_views_supported'=>false,'archive'=>null,'folder_type'=>null);
+    }
+    private function about() {
+        $text='Плагин позволяет заменять иконки Android-приложений и плитки онлайн-сервисов изображениями из пользовательской темы оформления (Dune skin). Тема должна поддерживать эту возможность.'."\n".'Для Android-приложений также можно применить заданные в теме параметры сетки: расположение иконок, размеры рамок выделения и отступы. Расстояние между плитками онлайн-сервисов настраивается отдельно.'."\n".'Иконку отдельного Android-приложения можно изменить через контекстное меню: выделите приложение, нажмите кнопку POP UP MENU на пульте и выберите нужное изображение.'."\n".'Перед перепрошивкой Дуни рекомендуется восстановить настройки по умолчанию с помощью соответствующей кнопки в плагине.';
+        $defs=array(
+            array('name'=>'about_text','title'=>null,'kind'=>'label','specific_def'=>array('caption'=>$text),'params'=>array('max_lines'=>16,'lines_vgap'=>4,'pars_vgap'=>16)),
+            array('kind'=>'vgap','specific_def'=>array('vgap'=>16)),
+            array('name'=>'close','title'=>null,'kind'=>'button','specific_def'=>array('caption'=>'OK','width'=>250,'push_action'=>tiles_action('close_dialog_and_run',array('post_action'=>null))),'params'=>null)
+        );
+        return tiles_action('show_dialog',array('title'=>'Информация о плагине','defs'=>$defs,'initial_sel_ndx'=>2,'close_by_return'=>true,'preferred_width'=>1500,'max_height'=>850));
     }
     private function message($text,$restart=false) {
         $defs=array(array('name'=>'','title'=>null,'kind'=>'label','specific_def'=>array('caption'=>$text),'params'=>null));
@@ -60,7 +71,9 @@ class ServiceTilesFw extends DunePluginFw {
                     $custom=new AndroidCustomIcons($this->data);$custom->resetAll();
                     $this->engine->sync('default','default','default',0);
                     $page=$this->view();
-                    $v=tiles_action('reset_controls',array('defs'=>$page['data']['defs'],'initial_sel_ndx'=>5,'post_action'=>$this->message('Штатные иконки и сетка восстановлены.',true)));
+                    $v=tiles_action('reset_controls',array('defs'=>$page['data']['defs'],'initial_sel_ndx'=>count($page['data']['defs'])-1,'post_action'=>$this->message('Штатные иконки и сетка восстановлены.',true)));
+                }elseif($id==='about'){
+                    $v=$this->about();
                 }elseif($id==='quick_restart'){
                     if(!defined('RESTART_ACTION_ID'))throw new Exception('RESTART_UNAVAILABLE');
                     $this->engine->sync();
