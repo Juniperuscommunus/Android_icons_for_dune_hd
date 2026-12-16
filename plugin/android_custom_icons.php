@@ -47,5 +47,7 @@ class AndroidCustomIcons {
         $dir=$this->data.'/custom_android';
         if(is_link($dir))throw new Exception('ICON_WRITE_FAILED');
         foreach((array)glob($dir.'/*.json') as $f)if(preg_match('/^[a-f0-9]{64}\.json$/D',basename($f))&&!is_link($f)&&!@unlink($f))throw new Exception('ICON_WRITE_FAILED');
+        foreach((array)glob($dir.'/*.png') as $f)if(preg_match('/^([a-f0-9]{64})\.png$/D',basename($f),$m)&&!is_link($f)&&hash_file('sha256',$f)===$m[1]&&!@unlink($f))throw new Exception('ICON_WRITE_FAILED');
+        if(is_dir($dir)&&count(scandir($dir))===2&&!@rmdir($dir))throw new Exception('ICON_WRITE_FAILED');
     }
 }
