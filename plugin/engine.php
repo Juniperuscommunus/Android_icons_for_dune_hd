@@ -138,7 +138,9 @@ class ServiceTiles {
             $this->state['mode']=$next;$this->state['android_mode']=$nextAndroid;$this->state['grid_mode']=$nextGrid;
             if($spacing!==null)$this->state['spacing']=$spacing;
             $this->save();
-            $android->sync($androidCount>0,$gridSettings!==null,$menu);
+            $androidError=null;
+            try{$android->sync($androidCount>0,$gridSettings!==null,$menu);}
+            catch(Exception $e){if($next==='default'&&$nextAndroid==='default'&&$nextGrid==='default'&&$this->state['spacing']===0&&!$menu)$androidError=$e;else throw $e;}
             foreach($this->state['records'] as $path=>$record)if(!isset($plan[$path])) {
                 $this->restore($path,$record);unset($this->state['records'][$path]);$this->save();
             }
@@ -154,6 +156,7 @@ class ServiceTiles {
                 $this->save();$this->atomic($path,$bytes);
             }
             $gaps=new ServiceTileSpacing($this->base,$this->data);$gaps->sync($this->state['spacing']);
+            if($androidError!==null)throw $androidError;
             $count=count($plan)+$androidCount;flock($lock,LOCK_UN);fclose($lock);return $count;
         }catch(Exception $e){flock($lock,LOCK_UN);fclose($lock);throw $e;}
     }

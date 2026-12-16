@@ -142,7 +142,7 @@ PHP;
         $ok=false;for($i=0;$i<8;$i++){if(@rename($tmp,$p)){$ok=true;break;}usleep(20000);}if(!$ok){@unlink($tmp);throw new Exception('ANDROID_WRITE_FAILED');}
     }
     public function sync($on,$grid=false,$menu=false) {
-        if(!$on&&!$grid&&!$menu){$this->modeFile('default');$this->modeFile('default','grid_mode.txt');$this->removeOwned($this->target);return;}
+        if(!$on&&!$grid&&!$menu){$this->modeFile('default');$this->modeFile('default','grid_mode.txt');$this->removeOwned($this->target);$this->removeOwned($this->data.'/android-stage');$this->removeOwned($this->data.'/android-previous');return;}
         $this->preflight($grid,$menu);$model=$this->source();$gridSource=$grid?$this->gridSource():($menu?file_get_contents($this->native.'/apps_screen.php'):null);
         if($menu)$gridSource=$this->menuSource($gridSource);
         $items=scandir($this->native);$files=array();$sig=array();
